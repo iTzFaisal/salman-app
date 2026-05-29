@@ -1,0 +1,27 @@
+[project]
+name = "cmdb-splunk-coverage"
+version = "0.1.0"
+description = "A daemon that reconciles ServiceNow CMDB assets against Splunk coverage and alerts on gaps."
+requires-python = ">=3.12"
+dependencies = [
+    "apscheduler>=3.11.2",
+    "flask>=3.1.3",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cmdb_splunk_coverage"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "requests-mock>=1.12.1",
+]

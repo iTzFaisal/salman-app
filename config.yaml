@@ -1,0 +1,34 @@
+db_path: /var/lib/cmdb-splunk-coverage/coverage.db
+dashboard_host: "0.0.0.0"
+dashboard_port: 5000
+log_level: INFO
+
+servicenow:
+  base_url: "https://your-instance.service-now.com"
+  username: ""
+  password: ""
+
+splunk:
+  base_url: "https://your-splunk-server:8089"
+  username: ""
+  password: ""
+  token: ""
+
+email:
+  smtp_host: "smtp.example.com"
+  smtp_port: 587
+  smtp_use_tls: true
+  smtp_user: ""
+  smtp_password: ""
+  from_addr: "coverage-monitor@example.com"
+  recipients:
+    - "admin@example.com"
+
+schedule:
+  reconciliation_interval_hours: 24
+  alert_sweep_interval_minutes: 15
+  grace_period_hours: 6
+
+exclusion_list:
+  # - "10.0.0.1"
+  # - "10.0.0.2"
