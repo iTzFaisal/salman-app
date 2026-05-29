@@ -9,8 +9,8 @@ from cmdb_splunk_coverage.dashboard import Dashboard, app
 from cmdb_splunk_coverage.db import Database
 from cmdb_splunk_coverage.email_alerter import EmailAlerter
 from cmdb_splunk_coverage.reconciler import Reconciler
-from cmdb_splunk_coverage.servicenow import ServiceNowClient
-from cmdb_splunk_coverage.splunk import SplunkClient
+from cmdb_splunk_coverage.servicenow import ServiceNowClient, ServiceNowError
+from cmdb_splunk_coverage.splunk import SplunkClient, SplunkError
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -41,18 +41,26 @@ def main() -> None:
     db.initialize()
     db.migrate()
 
-    sn_client = ServiceNowClient(
-        base_url=config.servicenow.base_url,
-        username=config.servicenow.username,
-        password=config.servicenow.password,
-    )
+    try:
+        sn_client = ServiceNowClient(
+            base_url=config.servicenow.base_url,
+            username=config.servicenow.username,
+            password=config.servicenow.password,
+        )
+    except ServiceNowError as e:
+        logger.warning("ServiceNow not configured: %s", e)
+        sn_client = None
 
-    splunk_client = SplunkClient(
-        base_url=config.splunk.base_url,
-        username=config.splunk.username,
-        password=config.splunk.password,
-        token=config.splunk.token,
-    )
+    try:
+        splunk_client = SplunkClient(
+            base_url=config.splunk.base_url,
+            username=config.splunk.username,
+            password=config.splunk.password,
+            token=config.splunk.token,
+        )
+    except SplunkError as e:
+        logger.warning("Splunk not configured: %s", e)
+        splunk_client = None
 
     email_alerter = EmailAlerter(
         smtp_host=config.email.smtp_host,

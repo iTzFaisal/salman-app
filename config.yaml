@@ -1,6 +1,6 @@
-db_path: /var/lib/cmdb-splunk-coverage/coverage.db
+db_path: ./coverage.db
 dashboard_host: "0.0.0.0"
-dashboard_port: 5000
+dashboard_port: 5001
 log_level: INFO
 
 servicenow:

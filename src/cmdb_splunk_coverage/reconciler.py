@@ -29,6 +29,9 @@ class Reconciler:
 
     def full_reconciliation(self) -> None:
         """Fetch CMDB → query Splunk → diff → update DB."""
+        if not self.sn_client or not self.splunk_client:
+            logger.warning("Skipping reconciliation: ServiceNow or Splunk not configured")
+            return
         logger.info("Starting full reconciliation cycle")
 
         cis = self.sn_client.fetch_all_cis()
